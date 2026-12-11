@@ -1,6 +1,8 @@
 # Created by https://www.toptal.com/developers/gitignore/api/visualstudiocode,python,venv,linux,windows
 # Edit at https://www.toptal.com/developers/gitignore?templates=visualstudiocode,python,venv,linux,windows
 
+.codex_env
+
 ### Linux ###
 *~
 
@@ -191,12 +193,6 @@ pyrightconfig.json
 ### venv ###
 # Virtualenv
 # http://iamzed.com/2009/05/07/a-primer-on-virtualenv/
-[Bb]in
-[Ii]nclude
-[Ll]ib
-[Ll]ib64
-[Ll]ocal
-[Ss]cripts
 pyvenv.cfg
 pip-selfcheck.json
 
@@ -249,10 +245,13 @@ $RECYCLE.BIN/
 
 
 # Other
-data/
+/data/
+notebooks/data/
 poetry.lock
 output/
-mlflow*
 mlruns/
-# models*
+mlartifacts/
 .vscode*
+# New checkpoints are logged to MLflow and cached locally under models/.
+# The retained checkpoints from the previous protocol are already tracked.
+/models/
